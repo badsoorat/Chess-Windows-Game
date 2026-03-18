@@ -1,0 +1,294 @@
+/* ── Reset & Base ──────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ── Layout ────────────────────────────────────────────── */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background-color: #16213e;
+  border-bottom: 1px solid #0f3460;
+}
+
+#game-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#header-controls {
+  display: flex;
+  gap: 10px;
+}
+
+#header-controls button {
+  background: #0f3460;
+  color: #e0e0e0;
+  border: 1px solid #1a508b;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#header-controls button:hover {
+  background: #1a508b;
+}
+
+#main {
+  display: flex;
+  flex: 1;
+  padding: 16px 20px;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Left panel (board) ────────────────────────────────── */
+#left-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.player-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #a0a0c0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.captured-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: 28px;
+  font-size: 1.1rem;
+}
+
+/* ── Board wrapper with coordinate labels ──────────────── */
+#board-container {
+  display: flex;
+  align-items: flex-start;
+}
+
+.rank-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 480px;
+  padding: 4px 0;
+  margin-right: 4px;
+  font-size: 0.75rem;
+  color: #607090;
+}
+
+.file-labels {
+  display: flex;
+  justify-content: space-around;
+  width: 480px;
+  margin-left: 18px;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #607090;
+}
+
+/* ── Chess board ────────────────────────────────────────── */
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, 60px);
+  grid-template-rows: repeat(8, 60px);
+  border: 3px solid #0f3460;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.square {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  cursor: pointer;
+  position: relative;
+  transition: filter 0.1s;
+}
+
+.square.light {
+  background-color: #f0d9b5;
+}
+
+.square.dark {
+  background-color: #b58863;
+}
+
+.square.selected {
+  background-color: #f6f669 !important;
+  filter: brightness(1.1);
+}
+
+.square.legal-move::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+.square.legal-capture {
+  border: 4px solid rgba(0, 0, 0, 0.25);
+}
+
+.square.last-move {
+  background-color: #cdd16e !important;
+}
+
+.square.in-check {
+  background-color: #e74c3c !important;
+}
+
+.square:hover {
+  filter: brightness(1.08);
+}
+
+.piece {
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ── Right panel (info) ─────────────────────────────────── */
+#right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 220px;
+  flex-shrink: 0;
+}
+
+#status-box {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 8px;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+#status-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+#move-history {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 1;
+}
+
+#move-history-header {
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a0a0c0;
+  border-bottom: 1px solid #0f3460;
+}
+
+#move-list {
+  padding: 8px;
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+  color: #c0c0d8;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.move-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr;
+  gap: 4px;
+  padding: 3px 4px;
+  border-radius: 4px;
+}
+
+.move-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.move-num {
+  color: #607090;
+}
+
+/* ── Promotion modal (placeholder) ─────────────────────── */
+#promotion-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+#promotion-modal.visible {
+  display: flex;
+}
+
+#promotion-choices {
+  background: #16213e;
+  border: 2px solid #0f3460;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+}
+
+.promo-piece {
+  font-size: 3rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.promo-piece:hover {
+  background: rgba(255,255,255,0.1);
+}

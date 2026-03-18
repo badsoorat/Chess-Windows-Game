@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <h1 id="game-title">Chess</h1>
+      <div id="header-controls">
+        <button id="btn-new-game">New Game</button>
+        <button id="btn-undo">Undo</button>
+        <button id="btn-resign">Resign</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div id="left-panel">
+        <div id="player-black" class="player-info">
+          <div class="player-label">Black</div>
+          <div class="captured-pieces" id="captured-by-white"></div>
+        </div>
+
+        <div id="board-container">
+          <div id="rank-labels-left" class="rank-labels"></div>
+          <div id="board"></div>
+        </div>
+        <div id="file-labels-bottom" class="file-labels"></div>
+
+        <div id="player-white" class="player-info">
+          <div class="player-label">White</div>
+          <div class="captured-pieces" id="captured-by-black"></div>
+        </div>
+      </div>
+
+      <div id="right-panel">
+        <div id="status-box">
+          <div id="status-text">White's turn</div>
+        </div>
+        <div id="move-history">
+          <div id="move-history-header">Move History</div>
+          <div id="move-list"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
