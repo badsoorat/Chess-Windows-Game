@@ -420,7 +420,7 @@ html, body {
   50%       { opacity: 0.4; }
 }
 
-/* Pieces — SVG */
+/* Pieces — img icons */
 .piece-svg {
   width: 86%;
   height: 86%;
@@ -432,14 +432,14 @@ html, body {
   position: relative;
   transition: transform 80ms var(--ease);
 }
-.piece-svg svg {
+.piece-svg img {
   width: 100%;
   height: 100%;
-  overflow: visible;
+  object-fit: contain;
+  display: block;
 }
-/* Solid silhouettes — shadow gives depth and separates piece from square */
-.piece-svg.piece-w { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
-.piece-svg.piece-b { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.75)); }
+.piece-svg.piece-w { filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); }
+.piece-svg.piece-b { filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8)); }
 .square:hover    .piece-svg { transform: scale(1.09); }
 .square.selected .piece-svg { transform: scale(1.12); }
 
@@ -458,7 +458,7 @@ html, body {
   filter: drop-shadow(0 6px 18px rgba(0,0,0,0.75));
   transition: none;
 }
-.piece-ghost svg { width: 86%; height: 86%; overflow: visible; }
+.piece-ghost img { width: 86%; height: 86%; object-fit: contain; }
 
 /* Piece animation overlay */
 .piece-animating {
@@ -472,7 +472,7 @@ html, body {
   width: var(--sq);
   height: var(--sq);
 }
-.piece-animating svg { width: 86%; height: 86%; overflow: visible; }
+.piece-animating img { width: 86%; height: 86%; object-fit: contain; }
 
 /* Shake for invalid move */
 .shake { animation: shake 250ms var(--ease); }
@@ -636,7 +636,7 @@ html, body {
   transition: background 150ms, transform 100ms, border-color 150ms;
   padding: 6px;
 }
-.promo-piece svg { width: 100%; height: 100%; overflow: visible; }
+.promo-piece img { width: 100%; height: 100%; object-fit: contain; }
 .promo-piece:hover {
   background: var(--accent-dim);
   border-color: var(--accent);
