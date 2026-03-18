@@ -8,47 +8,252 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="app">
-    <header id="header">
-      <h1 id="game-title">Chess</h1>
-      <div id="header-controls">
-        <button id="btn-new-game">New Game</button>
-        <button id="btn-undo">Undo</button>
-        <button id="btn-resign">Resign</button>
-      </div>
-    </header>
+<div id="app">
 
-    <main id="main">
-      <div id="left-panel">
-        <div id="player-black" class="player-info">
-          <div class="player-label">Black</div>
-          <div class="captured-pieces" id="captured-by-white"></div>
-        </div>
-
-        <div id="board-container">
-          <div id="rank-labels-left" class="rank-labels"></div>
-          <div id="board"></div>
-        </div>
-        <div id="file-labels-bottom" class="file-labels"></div>
-
-        <div id="player-white" class="player-info">
-          <div class="player-label">White</div>
-          <div class="captured-pieces" id="captured-by-black"></div>
-        </div>
-      </div>
-
-      <div id="right-panel">
-        <div id="status-box">
-          <div id="status-text">White's turn</div>
-        </div>
-        <div id="move-history">
-          <div id="move-history-header">Move History</div>
-          <div id="move-list"></div>
-        </div>
-      </div>
-    </main>
+  <!-- ── Splash ─────────────────────────────────────────── -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-content">
+      <div class="splash-icon">♛</div>
+      <div class="splash-title">CHESS</div>
+    </div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- ── Home ───────────────────────────────────────────── -->
+  <div id="screen-home" class="screen">
+    <div class="home-inner">
+      <div class="home-logo">
+        <span class="home-icon">♛</span>
+        <h1 class="home-title">Chess</h1>
+        <p class="home-sub">Your move.</p>
+      </div>
+      <nav class="home-nav">
+        <button class="home-btn primary" id="btn-vs-ai">
+          <span class="btn-icon">🤖</span>Play vs AI
+        </button>
+        <button class="home-btn primary" id="btn-vs-player">
+          <span class="btn-icon">👥</span>Play vs Player
+        </button>
+        <button class="home-btn secondary" id="btn-online" disabled>
+          <span class="btn-icon">🌐</span>Online <span class="badge">Soon</span>
+        </button>
+        <div class="home-nav-row">
+          <button class="home-btn-small" id="btn-stats-home">📊 Stats</button>
+          <button class="home-btn-small" id="btn-settings-home">⚙ Settings</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ── Game Setup ─────────────────────────────────────── -->
+  <div id="screen-setup" class="screen">
+    <div class="setup-inner">
+      <button class="back-btn" id="btn-back-setup">← Back</button>
+      <h2 class="setup-title" id="setup-title">Game Setup</h2>
+
+      <div id="setup-ai-section">
+        <div class="setup-card">
+          <div class="setup-card-label">Difficulty</div>
+          <div class="btn-group" id="difficulty-group">
+            <button class="btn-option" data-value="easy">Easy</button>
+            <button class="btn-option active" data-value="medium">Medium</button>
+            <button class="btn-option" data-value="hard">Hard</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-card-label">Time Control</div>
+        <div class="btn-group wrap" id="time-group">
+          <button class="btn-option active" data-value="0">∞ No limit</button>
+          <button class="btn-option" data-value="180">3 min</button>
+          <button class="btn-option" data-value="300">5 min</button>
+          <button class="btn-option" data-value="600">10 min</button>
+          <button class="btn-option" data-value="900">15 min</button>
+        </div>
+      </div>
+
+      <div class="setup-card" id="setup-color-card">
+        <div class="setup-card-label">Play As</div>
+        <div class="btn-group" id="color-group">
+          <button class="btn-option active" data-value="w">♔ White</button>
+          <button class="btn-option" data-value="b">♚ Black</button>
+          <button class="btn-option" data-value="r">🎲 Random</button>
+        </div>
+      </div>
+
+      <button class="start-btn" id="btn-start-game">Start Game →</button>
+    </div>
+  </div>
+
+  <!-- ── Game ───────────────────────────────────────────── -->
+  <div id="screen-game" class="screen">
+
+    <!-- Opponent strip (top) -->
+    <div class="player-strip" id="opponent-strip">
+      <div class="player-avatar" id="opponent-avatar">♟</div>
+      <div class="player-info">
+        <div class="player-name" id="opponent-name">Opponent</div>
+        <div class="captured-pieces" id="opponent-captured"></div>
+      </div>
+      <div class="timer-wrap">
+        <div class="timer-box inactive" id="timer-opponent">
+          <span id="time-opponent">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: board + side panel -->
+    <div class="game-center">
+
+      <!-- Board area -->
+      <div class="board-area">
+        <div class="rank-labels" id="rank-labels"></div>
+        <div class="board-col">
+          <div id="board"></div>
+          <div class="file-labels" id="file-labels"></div>
+        </div>
+      </div>
+
+      <!-- Side panel -->
+      <div class="side-panel" id="side-panel">
+        <div class="side-tabs">
+          <button class="side-tab active" data-tab="moves">Moves</button>
+          <button class="side-tab" data-tab="captures">Pieces</button>
+        </div>
+        <div class="tab-content active" id="tab-moves">
+          <div id="move-list"></div>
+        </div>
+        <div class="tab-content" id="tab-captures">
+          <div class="capture-section">
+            <div class="capture-label">White captured</div>
+            <div id="captured-white-list" class="capture-grid"></div>
+          </div>
+          <div class="capture-section">
+            <div class="capture-label">Black captured</div>
+            <div id="captured-black-list" class="capture-grid"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Player strip (bottom) -->
+    <div class="player-strip" id="player-strip">
+      <div class="player-avatar" id="player-avatar">♙</div>
+      <div class="player-info">
+        <div class="player-name" id="player-name">You</div>
+        <div class="captured-pieces" id="player-captured"></div>
+      </div>
+      <div class="timer-wrap">
+        <div class="timer-box inactive" id="timer-player">
+          <span id="time-player">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action bar -->
+    <div class="action-bar">
+      <button class="action-btn" id="btn-home-game" title="Home">⌂</button>
+      <button class="action-btn" id="btn-undo" title="Undo">↩</button>
+      <button class="action-btn" id="btn-flip" title="Flip Board">⇅</button>
+      <button class="action-btn" id="btn-resign" title="Resign">⚑</button>
+      <button class="action-btn" id="btn-settings-game" title="Settings">⚙</button>
+      <button class="action-btn" id="btn-toggle-panel" title="Toggle Panel">☰</button>
+    </div>
+
+  </div><!-- /screen-game -->
+
+</div><!-- /app -->
+
+<!-- ── Pawn Promotion Modal ────────────────────────────── -->
+<div id="modal-promotion" class="overlay hidden">
+  <div id="promotion-panel">
+    <div class="promo-title">Promote pawn</div>
+    <div id="promotion-choices"></div>
+  </div>
+</div>
+
+<!-- ── Game End Overlay ────────────────────────────────── -->
+<div id="overlay-end" class="overlay hidden">
+  <div class="end-panel">
+    <div id="end-icon" class="end-icon">♔</div>
+    <div id="end-result" class="end-result">Checkmate</div>
+    <div id="end-subtitle" class="end-subtitle">White wins!</div>
+    <div class="end-actions">
+      <button class="end-btn accent" id="btn-rematch">Rematch</button>
+      <button class="end-btn" id="btn-new-game">New Game</button>
+      <button class="end-btn ghost" id="btn-exit-home">Exit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Settings Modal ─────────────────────────────────── -->
+<div id="modal-settings" class="overlay hidden">
+  <div class="settings-panel">
+    <div class="settings-header">
+      <h2>Settings</h2>
+      <button class="icon-btn" id="btn-close-settings">✕</button>
+    </div>
+    <div class="settings-body">
+
+      <div class="settings-section">
+        <div class="settings-section-title">Gameplay</div>
+        <label class="toggle-row">
+          <span>Show legal move hints</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-hints" checked />
+            <span class="toggle-track"></span>
+          </label>
+        </label>
+        <label class="toggle-row">
+          <span>Auto-queen promotion</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-autoqueen" />
+            <span class="toggle-track"></span>
+          </label>
+        </label>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Sound</div>
+        <label class="toggle-row">
+          <span>Sound effects</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-sound" checked />
+            <span class="toggle-track"></span>
+          </label>
+        </label>
+        <label class="range-row">
+          <span>Volume</span>
+          <input type="range" id="setting-volume" min="0" max="100" value="70" />
+        </label>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Visual</div>
+        <label class="toggle-row">
+          <span>Piece animations</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-animations" checked />
+            <span class="toggle-track"></span>
+          </label>
+        </label>
+        <label class="toggle-row">
+          <span>Board coordinates</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="setting-coords" checked />
+            <span class="toggle-track"></span>
+          </label>
+        </label>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="chess-engine.js"></script>
+<script src="sounds.js"></script>
+<script src="app.js"></script>
+<script src="ui-game.js"></script>
 </body>
 </html>
