@@ -422,8 +422,8 @@ html, body {
 
 /* Pieces — SVG */
 .piece-svg {
-  width: 82%;
-  height: 82%;
+  width: 86%;
+  height: 86%;
   display: flex;
   align-items: center;
   justify-content: center;
