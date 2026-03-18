@@ -61,31 +61,29 @@
     // Player labels
     const oppColor = cfg.playerColor === 'w' ? 'b' : 'w';
     if (cfg.mode === 'ai') {
-      playerNameEl.textContent   = 'You';
-      opponentNameEl.textContent = `AI · ${cfg.difficulty.charAt(0).toUpperCase() + cfg.difficulty.slice(1)}`;
+      if (playerNameEl)   playerNameEl.textContent   = 'You';
+      if (opponentNameEl) opponentNameEl.textContent = `AI · ${cfg.difficulty.charAt(0).toUpperCase() + cfg.difficulty.slice(1)}`;
     } else {
-      playerNameEl.textContent   = cfg.playerColor === 'w' ? 'White' : 'Black';
-      opponentNameEl.textContent = cfg.playerColor === 'w' ? 'Black' : 'White';
+      if (playerNameEl)   playerNameEl.textContent   = cfg.playerColor === 'w' ? 'White' : 'Black';
+      if (opponentNameEl) opponentNameEl.textContent = cfg.playerColor === 'w' ? 'Black' : 'White';
     }
 
     // Color dots
-    playerDotEl.className   = 'color-dot ' + (cfg.playerColor === 'w' ? 'white' : 'black');
-    opponentDotEl.className = 'color-dot ' + (oppColor === 'w' ? 'white' : 'black');
+    if (playerDotEl)   playerDotEl.className   = 'color-dot ' + (cfg.playerColor === 'w' ? 'white' : 'black');
+    if (opponentDotEl) opponentDotEl.className = 'color-dot ' + (oppColor === 'w' ? 'white' : 'black');
 
     // Timers — show only if time control is set
     clearInterval(timerInterval);
     if (cfg.timeSeconds > 0) {
       timers = { w: cfg.timeSeconds, b: cfg.timeSeconds };
-      timerOpBoxEl.style.display = '';
-      timerPlBoxEl.style.display = '';
+      if (timerOpBoxEl) timerOpBoxEl.style.display = '';
+      if (timerPlBoxEl) timerPlBoxEl.style.display = '';
       updateTimerDisplay();
       startTimerTick();
     } else {
       timers = { w: 0, b: 0 };
-      timerOpBoxEl.style.display = 'none';
-      timerPlBoxEl.style.display = 'none';
-      timerOpBoxEl.classList.remove('active','low');
-      timerPlBoxEl.classList.remove('active','low');
+      if (timerOpBoxEl) { timerOpBoxEl.style.display = 'none'; timerOpBoxEl.classList.remove('active','low'); }
+      if (timerPlBoxEl) { timerPlBoxEl.style.display = 'none'; timerPlBoxEl.classList.remove('active','low'); }
     }
 
     buildLabels();
@@ -506,18 +504,18 @@
     const pTime = timers[playerColor];
     const oTime = timers[oppColor];
 
-    timePlayerEl.textContent   = fmt(pTime);
-    timeOpponentEl.textContent = fmt(oTime);
+    if (timePlayerEl)   timePlayerEl.textContent   = fmt(pTime);
+    if (timeOpponentEl) timeOpponentEl.textContent = fmt(oTime);
 
-    timerPlBoxEl.classList.toggle('low', pTime > 0 && pTime <= 10);
-    timerOpBoxEl.classList.toggle('low', oTime > 0 && oTime <= 10);
+    timerPlBoxEl?.classList.toggle('low', pTime > 0 && pTime <= 10);
+    timerOpBoxEl?.classList.toggle('low', oTime > 0 && oTime <= 10);
   }
 
   function updateTimerActive() {
     if (!gameConfig || gameConfig.timeSeconds === 0) return;
     const playerColor = gameConfig.playerColor || 'w';
-    timerPlBoxEl.classList.toggle('active', gameState.turn === playerColor);
-    timerOpBoxEl.classList.toggle('active', gameState.turn !== playerColor);
+    timerPlBoxEl?.classList.toggle('active', gameState.turn === playerColor);
+    timerOpBoxEl?.classList.toggle('active', gameState.turn !== playerColor);
   }
 
   // ── Move History ───────────────────────────────────────────
@@ -556,8 +554,8 @@
     // Strip subtitles
     const pCaps = gameConfig.playerColor === 'w' ? gameState.capturedByWhite : gameState.capturedByBlack;
     const oCaps = gameConfig.playerColor === 'w' ? gameState.capturedByBlack : gameState.capturedByWhite;
-    playerCapEl.textContent   = fmt(pCaps, gameConfig.playerColor === 'w' ? 'b' : 'w');
-    opponentCapEl.textContent = fmt(oCaps, gameConfig.playerColor === 'w' ? 'w' : 'b');
+    if (playerCapEl)   playerCapEl.textContent   = fmt(pCaps, gameConfig.playerColor === 'w' ? 'b' : 'w');
+    if (opponentCapEl) opponentCapEl.textContent = fmt(oCaps, gameConfig.playerColor === 'w' ? 'w' : 'b');
   }
 
   // ── Action Bar Buttons ─────────────────────────────────────

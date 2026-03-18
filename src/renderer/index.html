@@ -88,22 +88,8 @@
   <!-- ── Game ───────────────────────────────────────────── -->
   <div id="screen-game" class="screen">
 
-    <!-- Opponent strip (top) -->
-    <div class="player-strip" id="opponent-strip">
-      <div class="color-dot" id="opponent-color-dot"></div>
-      <div class="player-info">
-        <div class="player-name" id="opponent-name">Opponent</div>
-        <div class="captured-pieces" id="opponent-captured"></div>
-      </div>
-      <div class="timer-box" id="timer-opponent" style="display:none">
-        <span id="time-opponent">5:00</span>
-      </div>
-    </div>
-
-    <!-- Center: board + side panel -->
-    <div class="game-center">
-
-      <!-- Board area -->
+    <!-- Board + actions (centered) -->
+    <div class="board-wrapper">
       <div class="board-area">
         <div class="rank-labels" id="rank-labels"></div>
         <div class="board-col">
@@ -111,50 +97,35 @@
           <div class="file-labels" id="file-labels"></div>
         </div>
       </div>
-
-      <!-- Side panel -->
-      <div class="side-panel" id="side-panel">
-        <div class="side-tabs">
-          <button class="side-tab active" data-tab="moves">Moves</button>
-          <button class="side-tab" data-tab="captures">Pieces</button>
-        </div>
-        <div class="tab-content active" id="tab-moves">
-          <div id="move-list"></div>
-        </div>
-        <div class="tab-content" id="tab-captures">
-          <div class="capture-section">
-            <div class="capture-label">White captured</div>
-            <div id="captured-white-list" class="capture-grid"></div>
-          </div>
-          <div class="capture-section">
-            <div class="capture-label">Black captured</div>
-            <div id="captured-black-list" class="capture-grid"></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Player strip (bottom) -->
-    <div class="player-strip" id="player-strip">
-      <div class="color-dot" id="player-color-dot"></div>
-      <div class="player-info">
-        <div class="player-name" id="player-name">You</div>
-        <div class="captured-pieces" id="player-captured"></div>
-      </div>
-      <div class="timer-box" id="timer-player" style="display:none">
-        <span id="time-player">5:00</span>
+      <div class="action-bar">
+        <button class="action-btn" id="btn-home-game" title="Home">⌂</button>
+        <button class="action-btn" id="btn-undo" title="Undo">↩</button>
+        <button class="action-btn" id="btn-flip" title="Flip Board">⇅</button>
+        <button class="action-btn" id="btn-resign" title="Resign">⚑</button>
+        <button class="action-btn" id="btn-settings-game" title="Settings">⚙</button>
+        <button class="action-btn" id="btn-toggle-panel" title="Toggle Panel">☰</button>
       </div>
     </div>
 
-    <!-- Action bar -->
-    <div class="action-bar">
-      <button class="action-btn" id="btn-home-game" title="Home">⌂</button>
-      <button class="action-btn" id="btn-undo" title="Undo">↩</button>
-      <button class="action-btn" id="btn-flip" title="Flip Board">⇅</button>
-      <button class="action-btn" id="btn-resign" title="Resign">⚑</button>
-      <button class="action-btn" id="btn-settings-game" title="Settings">⚙</button>
-      <button class="action-btn" id="btn-toggle-panel" title="Toggle Panel">☰</button>
+    <!-- Side panel (right) -->
+    <div class="side-panel" id="side-panel">
+      <div class="side-tabs">
+        <button class="side-tab active" data-tab="moves">Moves</button>
+        <button class="side-tab" data-tab="captures">Pieces</button>
+      </div>
+      <div class="tab-content active" id="tab-moves">
+        <div id="move-list"></div>
+      </div>
+      <div class="tab-content" id="tab-captures">
+        <div class="capture-section">
+          <div class="capture-label">White captured</div>
+          <div id="captured-white-list" class="capture-grid"></div>
+        </div>
+        <div class="capture-section">
+          <div class="capture-label">Black captured</div>
+          <div id="captured-black-list" class="capture-grid"></div>
+        </div>
+      </div>
     </div>
 
   </div><!-- /screen-game -->
