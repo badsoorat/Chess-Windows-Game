@@ -130,6 +130,8 @@
   // ── Side panel toggle ─────────────────────────────────────
   document.getElementById('btn-toggle-panel').addEventListener('click', () => {
     document.getElementById('side-panel').classList.toggle('collapsed');
+    // Allow CSS transition to complete before recalculating
+    setTimeout(() => { if (window.updateSquareSize) window.updateSquareSize(); }, 220);
   });
 
   document.querySelectorAll('.side-tab').forEach(tab => {

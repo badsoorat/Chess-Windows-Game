@@ -25,22 +25,22 @@
   let historyIndex = -1;        // for future nav; -1 = live
 
   // ── Cached DOM ─────────────────────────────────────────────
-  const boardEl        = document.getElementById('board');
-  const rankLabelsEl   = document.getElementById('rank-labels');
-  const fileLabelsEl   = document.getElementById('file-labels');
-  const moveListEl     = document.getElementById('move-list');
-  const capturedWEl    = document.getElementById('captured-white-list');
-  const capturedBEl    = document.getElementById('captured-black-list');
-  const timeOpponentEl = document.getElementById('time-opponent');
-  const timePlayerEl   = document.getElementById('time-player');
-  const timerOpBoxEl   = document.getElementById('timer-opponent');
-  const timerPlBoxEl   = document.getElementById('timer-player');
-  const opponentNameEl = document.getElementById('opponent-name');
-  const playerNameEl   = document.getElementById('player-name');
-  const opponentAvEl   = document.getElementById('opponent-avatar');
-  const playerAvEl     = document.getElementById('player-avatar');
-  const opponentCapEl  = document.getElementById('opponent-captured');
-  const playerCapEl    = document.getElementById('player-captured');
+  const boardEl          = document.getElementById('board');
+  const rankLabelsEl     = document.getElementById('rank-labels');
+  const fileLabelsEl     = document.getElementById('file-labels');
+  const moveListEl       = document.getElementById('move-list');
+  const capturedWEl      = document.getElementById('captured-white-list');
+  const capturedBEl      = document.getElementById('captured-black-list');
+  const timeOpponentEl   = document.getElementById('time-opponent');
+  const timePlayerEl     = document.getElementById('time-player');
+  const timerOpBoxEl     = document.getElementById('timer-opponent');
+  const timerPlBoxEl     = document.getElementById('timer-player');
+  const opponentNameEl   = document.getElementById('opponent-name');
+  const playerNameEl     = document.getElementById('player-name');
+  const opponentCapEl    = document.getElementById('opponent-captured');
+  const playerCapEl      = document.getElementById('player-captured');
+  const opponentDotEl    = document.getElementById('opponent-color-dot');
+  const playerDotEl      = document.getElementById('player-color-dot');
 
   // ── Screen enter hook ──────────────────────────────────────
   document.getElementById('screen-game').addEventListener('screen-enter', (e) => {
@@ -59,32 +59,37 @@
     historyIndex = -1;
 
     // Player labels
+    const oppColor = cfg.playerColor === 'w' ? 'b' : 'w';
     if (cfg.mode === 'ai') {
       playerNameEl.textContent   = 'You';
-      opponentNameEl.textContent = `AI (${cfg.difficulty})`;
-      opponentAvEl.textContent   = '🤖';
+      opponentNameEl.textContent = `AI · ${cfg.difficulty.charAt(0).toUpperCase() + cfg.difficulty.slice(1)}`;
     } else {
-      playerNameEl.textContent   = 'White';
-      opponentNameEl.textContent = 'Black';
-      opponentAvEl.textContent   = '♟';
+      playerNameEl.textContent   = cfg.playerColor === 'w' ? 'White' : 'Black';
+      opponentNameEl.textContent = cfg.playerColor === 'w' ? 'Black' : 'White';
     }
-    playerAvEl.textContent = cfg.playerColor === 'w' ? '♙' : '♟';
 
-    // Timers
+    // Color dots
+    playerDotEl.className   = 'color-dot ' + (cfg.playerColor === 'w' ? 'white' : 'black');
+    opponentDotEl.className = 'color-dot ' + (oppColor === 'w' ? 'white' : 'black');
+
+    // Timers — show only if time control is set
     clearInterval(timerInterval);
     if (cfg.timeSeconds > 0) {
       timers = { w: cfg.timeSeconds, b: cfg.timeSeconds };
+      timerOpBoxEl.style.display = '';
+      timerPlBoxEl.style.display = '';
       updateTimerDisplay();
       startTimerTick();
     } else {
       timers = { w: 0, b: 0 };
-      timeOpponentEl.textContent = '—';
-      timePlayerEl.textContent   = '—';
+      timerOpBoxEl.style.display = 'none';
+      timerPlBoxEl.style.display = 'none';
       timerOpBoxEl.classList.remove('active','low');
       timerPlBoxEl.classList.remove('active','low');
     }
 
     buildLabels();
+    updateSquareSize();
     renderBoard();
 
     // If AI goes first (player is black)
@@ -92,6 +97,41 @@
       scheduleAI();
     }
   }
+
+  // ── Responsive board sizing ────────────────────────────────
+  function updateSquareSize() {
+    const gameScreen = document.getElementById('screen-game');
+    if (!gameScreen.classList.contains('active')) return;
+
+    const h = window.innerHeight;
+    const w = window.innerWidth;
+
+    const oppStrip  = document.getElementById('opponent-strip');
+    const plStrip   = document.getElementById('player-strip');
+    const actionBar = document.querySelector('.action-bar');
+    const sidePanel = document.getElementById('side-panel');
+
+    const usedH = (oppStrip?.offsetHeight  || 56)
+                + (plStrip?.offsetHeight   || 56)
+                + (actionBar?.offsetHeight || 46)
+                + 50; // padding + gaps
+
+    const panelCollapsed = sidePanel?.classList.contains('collapsed');
+    const panelW = panelCollapsed ? 0 : (sidePanel?.offsetWidth || 220) + 14;
+    const usedW  = 20 + panelW + 50; // rank labels + side panel + padding
+
+    const availH = h - usedH;
+    const availW = w - usedW;
+
+    const sq = Math.max(44, Math.min(88, Math.floor(Math.min(availH, availW) / 8)));
+    document.documentElement.style.setProperty('--sq', sq + 'px');
+
+    // Match side panel height to board
+    if (sidePanel) sidePanel.style.height = (sq * 8 + 28) + 'px';
+  }
+
+  window.updateSquareSize = updateSquareSize;
+  window.addEventListener('resize', () => { updateSquareSize(); renderBoard && renderBoard(); });
 
   // ── Coordinate Labels ──────────────────────────────────────
   function buildLabels() {
@@ -147,7 +187,7 @@
         const piece = gameState.board[r][f];
         if (piece) {
           const span = document.createElement('span');
-          span.classList.add('piece');
+          span.classList.add('piece', 'piece-' + piece.color);
           span.textContent = SYMBOLS[piece.color + piece.type] || '?';
           sq.appendChild(span);
         }
