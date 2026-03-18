@@ -186,10 +186,10 @@
         // Piece
         const piece = gameState.board[r][f];
         if (piece) {
-          const span = document.createElement('span');
-          span.classList.add('piece', 'piece-' + piece.color);
-          span.textContent = SYMBOLS[piece.color + piece.type] || '?';
-          sq.appendChild(span);
+          const div = document.createElement('div');
+          div.className = 'piece-svg piece-' + piece.color;
+          div.innerHTML = window.PIECE_SVGS?.[piece.color + piece.type] || SYMBOLS[piece.color + piece.type] || '';
+          sq.appendChild(div);
         }
 
         sq.addEventListener('pointerdown', onPointerDown);
@@ -250,7 +250,7 @@
       if (!piece) return;
       const ghost = document.createElement('div');
       ghost.className = 'piece-ghost';
-      ghost.textContent = SYMBOLS[piece.color + piece.type] || '';
+      ghost.innerHTML = window.PIECE_SVGS?.[piece.color + piece.type] || SYMBOLS[piece.color + piece.type] || '';
       document.body.appendChild(ghost);
       dragState.ghost = ghost;
     }
@@ -402,13 +402,13 @@
 
       const anim = document.createElement('div');
       anim.className = 'piece-animating';
-      anim.textContent = SYMBOLS[piece.color + piece.type] || '';
+      anim.innerHTML = window.PIECE_SVGS?.[piece.color + piece.type] || SYMBOLS[piece.color + piece.type] || '';
       anim.style.left = fr.left + 'px';
       anim.style.top  = fr.top  + 'px';
       document.body.appendChild(anim);
 
       // Hide source piece during animation
-      const srcPiece = fromSq.querySelector('.piece');
+      const srcPiece = fromSq.querySelector('.piece-svg');
       if (srcPiece) srcPiece.style.opacity = '0';
 
       requestAnimationFrame(() => {
@@ -418,6 +418,7 @@
           anim.addEventListener('transitionend', () => {
             anim.remove();
             if (srcPiece) srcPiece.style.opacity = '';
+
             resolve();
           }, { once: true });
           setTimeout(resolve, 250); // safety fallback
@@ -439,7 +440,7 @@
         const btn = document.createElement('div');
         btn.className = 'promo-piece';
         btn.title = PIECE_NAMES[type];
-        btn.textContent = SYMBOLS[color + type];
+        btn.innerHTML = window.PIECE_SVGS?.[color + type] || SYMBOLS[color + type] || type;
         btn.addEventListener('click', () => {
           modal.classList.add('hidden');
           resolve(type);
