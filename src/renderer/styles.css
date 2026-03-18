@@ -39,10 +39,9 @@
      V: 100vh − 2×player-strip(60px) − action-bar(48px) − padding+gaps(46px) = 214px fixed
      H: 100vw − side-panel(220px) − rank-labels(20px) − padding(80px)        = 320px fixed
      Clamp: 42px min (tiny windows) → 90px max (large screens) */
-  --sq: clamp(42px,
-              min(calc((100vh - 214px) / 8),
-                  calc((100vw - 320px) / 8)),
-              90px);
+  --sq: max(42px,
+            min(calc((100vh - 214px) / 8),
+                calc((100vw - 320px) / 8)));
 }
 
 /* ── Reset ─────────────────────────────────────────────── */
