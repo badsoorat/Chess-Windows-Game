@@ -1,109 +1,132 @@
 /**
- * pieces.js — Simple modern flat SVG chess pieces
- * Clean geometric silhouettes with a subtle linear gradient.
+ * pieces.js — Minimal modern chess piece silhouettes
+ *
+ * Design system:
+ *   • Solid filled silhouettes — no stroke, no gradient, no shadow
+ *   • Single solid colour per piece (white pieces: off-white, black: near-black)
+ *   • Rounded geometry — circles, soft rects, smooth bezier curves
+ *   • Consistent base platform on every piece
+ *   • Height hierarchy: King > Queen > Bishop ≈ Knight > Rook > Pawn
+ *
  * Exposed as window.PIECE_SVGS  e.g. PIECE_SVGS['wK'], PIECE_SVGS['bQ']
  */
 (function () {
   'use strict';
 
   function makePieceSVG(type, color) {
-    const id  = color + type;
-    const isW = color === 'w';
+    const id   = color + type;
+    const isW  = color === 'w';
 
-    // Subtle top-to-bottom gradient — flat look with just enough depth
-    const g1  = isW ? '#ffffff' : '#4a4845';
-    const g2  = isW ? '#d4cec6' : '#141210';
-    const sk  = isW ? '#3e3c38' : '#aeaaa4';  // stroke / detail color
-    const sw  = '1.5';
+    // Solid fill — no gradient, no outline
+    const fill = isW ? '#f5f4f2' : '#1a1917';
+    const f    = `fill="${fill}"`;
 
-    const a = `fill="url(#${id}g)" stroke="${sk}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"`;
+    // ── Shared base platform (all pieces) ────────────────────────────────
+    // Slightly wider than the piece body, provides visual stability
+    const base = `<rect x="8.5" y="38.5" width="28" height="5" rx="2.5" ${f}/>`;
 
-    // Shared base ellipse used by every piece
-    const base = `<ellipse cx="22.5" cy="39" rx="12" ry="3.5" ${a}/>`;
+    // ── Per-type SVG content + optional <defs> ────────────────────────────
+    let defs    = '';
+    let content = '';
 
-    const shapes = {
+    // ── PAWN — circle head · tapered neck · collar · base ─────────────────
+    // Shortest piece. Perfect circle, compact and clean.
+    if (type === 'P') {
+      content = `
+        <circle cx="22.5" cy="17.5" r="6.5" ${f}/>
+        <path d="M 19.5,23.5
+                 C 18,27 17.5,31 18.5,34
+                 L 26.5,34
+                 C 27.5,31 27,27 25.5,23.5 Z" ${f}/>
+        <rect x="15.5" y="34" width="14" height="4.5" rx="2.25" ${f}/>
+        ${base}`;
 
-      // ── PAWN — ball head · tapered body · platform · base ──────────────
-      P: `
-        <circle cx="22.5" cy="10.5" r="6.5" ${a}/>
-        <path d="M 17.5,16.5
-                 C 15.5,20 15.5,24.5 17,27.5
-                 L 28,27.5
-                 C 29.5,24.5 29.5,20 27.5,16.5 Z" ${a}/>
-        <rect x="15.5" y="27.5" width="14" height="7.5" rx="3" ${a}/>
-        ${base}`,
+    // ── ROOK — 3 battlements · straight body · base ────────────────────────
+    // Blocky and strong. Battlements are simple clean rectangles.
+    } else if (type === 'R') {
+      content = `
+        <rect x="9.5"  y="8"  width="7.5" height="11" rx="2"   ${f}/>
+        <rect x="18.8" y="8"  width="7.5" height="11" rx="2"   ${f}/>
+        <rect x="27.5" y="8"  width="7.5" height="11" rx="2"   ${f}/>
+        <rect x="9.5"  y="15" width="26"  height="23.5" rx="1.5" ${f}/>
+        ${base}`;
 
-      // ── ROOK — 3 battlements · tapered body · platform · base ───────────
-      R: `
-        <rect x="9.5"  y="5"    width="7"  height="9"  rx="1.5" ${a}/>
-        <rect x="19"   y="5"    width="7"  height="9"  rx="1.5" ${a}/>
-        <rect x="28.5" y="5"    width="7"  height="9"  rx="1.5" ${a}/>
-        <rect x="9.5"  y="11.5" width="26" height="4.5"         ${a}/>
-        <path d="M 11.5,16 L 33.5,16 L 32,34 L 13,34 Z" ${a}/>
-        <rect x="12" y="34" width="21" height="4" rx="1.5" ${a}/>
-        ${base}`,
+    // ── KNIGHT — abstract horse-head silhouette ─────────────────────────────
+    // Minimal curved profile: arched neck, rounded head, small ear bump.
+    // No facial features of any kind.
+    } else if (type === 'N') {
+      content = `
+        <path d="
+          M 12,39
+          L 12,27
+          C 11,21 11.5,16 15.5,12
+          C 17.5,9 21.5,6.5 25.5,6
+          C 28,5.5 30.5,6.5 31.5,9
+          C 33,8 34.5,10 32.5,13
+          C 30.5,15.5 28,17.5 27.5,21
+          C 29,24.5 29.5,29 28.5,33.5
+          C 28,36 30.5,38 33,39 Z" ${f}/>
+        ${base}`;
 
-      // ── KNIGHT — stylised horse-head profile · eye dot ──────────────────
-      N: `
-        <path d="M 11.5,34
-                 L 11.5,29
-                 C 10.5,26.5 10.5,23.5 13,21
-                 C 11,19 11,15.5 13.5,13
-                 C 15.5,10.5 19,8.5 22.5,8.5
-                 C 24.5,8.5 26.5,9.5 27.5,11
-                 C 29.5,10.5 31.5,11.5 32,13.5
-                 C 31.5,15 29.5,16.5 28,18.5
-                 C 30.5,21.5 31,25.5 30,29.5
-                 L 31,34 Z" ${a}/>
-        <circle cx="19.5" cy="15.5" r="2.5" fill="${sk}" stroke="none"/>
-        <rect x="12" y="34" width="21" height="4" rx="1.5" ${a}/>
-        ${base}`,
+    // ── BISHOP — oval head with diagonal slit · tapered body · base ─────────
+    // Slit cut via SVG mask — essential recognition feature.
+    } else if (type === 'B') {
+      defs = `
+        <mask id="${id}sm">
+          <rect width="45" height="45" fill="white"/>
+          <rect x="18.5" y="9" width="9" height="3.5" rx="1.75" fill="black"
+                transform="rotate(-35, 22.5, 10.75)"/>
+        </mask>`;
+      content = `
+        <g mask="url(#${id}sm)" fill="${fill}">
+          <ellipse cx="22.5" cy="12" rx="7.5" ry="7"/>
+          <path d="M 16.5,17.5
+                   C 14,21.5 13,27 14,32.5
+                   C 15,36.5 18.5,38.5 22.5,38.5
+                   C 26.5,38.5 30,36.5 31,32.5
+                   C 32,27 31,21.5 28.5,17.5 Z"/>
+          <rect x="8.5" y="38.5" width="28" height="5" rx="2.5"/>
+        </g>`;
 
-      // ── BISHOP — ball top · oval body · belt line · platform · base ─────
-      B: `
-        <circle cx="22.5" cy="6.5" r="4.5" ${a}/>
-        <path d="M 22.5,11
-                 C 16.5,13.5 13,19 13,24.5
-                 C 13,29.5 16.5,33 22.5,34
-                 C 28.5,33 32,29.5 32,24.5
-                 C 32,19 28.5,13.5 22.5,11 Z" ${a}/>
-        <line x1="12.5" y1="24.5" x2="32.5" y2="24.5"
-              stroke="${sk}" stroke-width="2" stroke-linecap="round"/>
-        <rect x="14" y="34" width="17" height="4" rx="1.5" ${a}/>
-        ${base}`,
+    // ── QUEEN — 3-bump rounded crown · elegant body · base ──────────────────
+    // Crown: smooth bezier wave with 3 soft rounded bumps (center tallest).
+    } else if (type === 'Q') {
+      content = `
+        <path d="
+          M 11,17
+          C 11,15 11.5,12.5 13.5,11
+          C 15,10 16,10 17.5,11
+          C 19,9.5 21,7.5 22.5,7.5
+          C 24,7.5 26,9.5 27.5,11
+          C 29,10 30,10 31.5,11
+          C 33.5,12.5 34,15 34,17 Z" ${f}/>
+        <path d="
+          M 11,17
+          C 10,21 10,27 11.5,33
+          C 13,37 17.5,39 22.5,39
+          C 27.5,39 32,37 33.5,33
+          C 35,27 35,21 34,17 Z" ${f}/>
+        ${base}`;
 
-      // ── QUEEN — 3-ball crown · flowing body · platform · base ───────────
-      Q: `
-        <circle cx="6.5"  cy="14"  r="3.5" ${a}/>
-        <circle cx="22.5" cy="8.5" r="4"   ${a}/>
-        <circle cx="38.5" cy="14"  r="3.5" ${a}/>
-        <path d="M 8.5,16.5
-                 L 13,30.5 L 32,30.5 L 36.5,16.5
-                 L 30,22 L 22.5,11 L 15,22 Z" ${a}/>
-        <rect x="12" y="30.5" width="21" height="4" rx="1.5" ${a}/>
-        ${base}`,
+    // ── KING — bold cross · widest body · base ──────────────────────────────
+    // Tallest piece. Cross: thick vertical + horizontal, clearly readable small.
+    } else if (type === 'K') {
+      content = `
+        <rect x="20"   y="1.5" width="5.5" height="16"  rx="2.25" ${f}/>
+        <rect x="14.5" y="6"   width="16"  height="6.5" rx="2.25" ${f}/>
+        <path d="
+          M 16.5,17.5
+          C 13.5,20 12,24.5 13,29.5
+          C 14,34 18,38.5 22.5,38.5
+          C 27,38.5 31,34 32,29.5
+          C 33,24.5 31.5,20 28.5,17.5 Z" ${f}/>
+        ${base}`;
+    }
 
-      // ── KING — bold cross · round body · platform · base ────────────────
-      K: `
-        <rect x="20.5" y="2.5" width="4.5" height="14" rx="1.5" ${a}/>
-        <rect x="15.5" y="7"   width="14"  height="5"  rx="1.5" ${a}/>
-        <path d="M 17,17.5
-                 C 13.5,20.5 12,25 13,29.5
-                 C 14,33.5 18,37 22.5,37
-                 C 27,37 31,33.5 32,29.5
-                 C 33,25 31.5,20.5 28,17.5 Z" ${a}/>
-        <rect x="12" y="37" width="21" height="4" rx="1.5" ${a}/>
-        ${base}`,
-    };
-
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" overflow="visible">
-  <defs>
-    <linearGradient id="${id}g" x1="30%" y1="0%" x2="70%" y2="100%">
-      <stop offset="0%"   stop-color="${g1}"/>
-      <stop offset="100%" stop-color="${g2}"/>
-    </linearGradient>
-  </defs>
-  ${shapes[type] || ''}
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" overflow="visible">${
+      defs ? `\n  <defs>${defs}\n  </defs>` : ''
+    }
+  ${content}
 </svg>`;
   }
 
