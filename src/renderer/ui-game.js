@@ -99,39 +99,11 @@
   }
 
   // ── Responsive board sizing ────────────────────────────────
-  function updateSquareSize() {
-    const gameScreen = document.getElementById('screen-game');
-    if (!gameScreen.classList.contains('active')) return;
-
-    const h = window.innerHeight;
-    const w = window.innerWidth;
-
-    const oppStrip  = document.getElementById('opponent-strip');
-    const plStrip   = document.getElementById('player-strip');
-    const actionBar = document.querySelector('.action-bar');
-    const sidePanel = document.getElementById('side-panel');
-
-    const usedH = (oppStrip?.offsetHeight  || 56)
-                + (plStrip?.offsetHeight   || 56)
-                + (actionBar?.offsetHeight || 46)
-                + 50; // padding + gaps
-
-    const panelCollapsed = sidePanel?.classList.contains('collapsed');
-    const panelW = panelCollapsed ? 0 : (sidePanel?.offsetWidth || 220) + 14;
-    const usedW  = 20 + panelW + 50; // rank labels + side panel + padding
-
-    const availH = h - usedH;
-    const availW = w - usedW;
-
-    const sq = Math.max(44, Math.min(88, Math.floor(Math.min(availH, availW) / 8)));
-    document.documentElement.style.setProperty('--sq', sq + 'px');
-
-    // Match side panel height to board
-    if (sidePanel) sidePanel.style.height = (sq * 8 + 28) + 'px';
-  }
-
+  // --sq is driven entirely by CSS clamp(min(...)) in :root — no JS calculation needed.
+  // On resize we just re-render so highlights/labels stay aligned.
+  function updateSquareSize() { /* no-op: CSS handles --sq */ }
   window.updateSquareSize = updateSquareSize;
-  window.addEventListener('resize', () => { updateSquareSize(); renderBoard && renderBoard(); });
+  window.addEventListener('resize', () => { if (renderBoard) renderBoard(); });
 
   // ── Coordinate Labels ──────────────────────────────────────
   function buildLabels() {
