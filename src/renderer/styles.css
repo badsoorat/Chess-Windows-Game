@@ -420,28 +420,39 @@ html, body {
   50%       { opacity: 0.4; }
 }
 
-/* Pieces — img icons */
+/* ── Piece sizing system ────────────────────────────────────────────────────
+   SVG natural heights (px): K=762  Q=681  B=681  N=575  P=542  R=460
+   King is set to 88 % of the square — all others scale from that reference.
+   Scale factor = 88 / 762 = 0.1155
+   Pieces bottom-align so their bases sit on the same line.
+   ────────────────────────────────────────────────────────────────────────── */
 .piece-svg {
-  width: 86%;
-  height: 86%;
+  width: 100%;
+  height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-end;       /* bases sit at the bottom of the cell */
   justify-content: center;
   pointer-events: none;
   z-index: 3;
   position: relative;
   transition: transform 80ms var(--ease);
 }
-.piece-svg img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
+
+/* Default img reset — each type overrides height below */
+.piece-svg img { width: auto; display: block; object-fit: contain; }
+
+/* Heights relative to square size (= % of the .piece-svg 100%×100% container) */
+.piece-svg.type-K img { height: 88%; }   /* 762 / 762 × 88 */
+.piece-svg.type-Q img { height: 79%; }   /* 681 / 762 × 88 */
+.piece-svg.type-B img { height: 79%; }   /* 681 / 762 × 88 */
+.piece-svg.type-N img { height: 66%; }   /* 575 / 762 × 88 */
+.piece-svg.type-P img { height: 63%; }   /* 542 / 762 × 88 */
+.piece-svg.type-R img { height: 53%; }   /* 460 / 762 × 88 */
+
 .piece-svg.piece-w { filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); }
 .piece-svg.piece-b { filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8)); }
-.square:hover    .piece-svg { transform: scale(1.09); }
-.square.selected .piece-svg { transform: scale(1.12); }
+.square:hover    .piece-svg { transform: scale(1.07); }
+.square.selected .piece-svg { transform: scale(1.10); }
 
 /* Piece being dragged — ghost (fixed, follows cursor) */
 .piece-ghost {
@@ -449,7 +460,7 @@ html, body {
   width: var(--sq);
   height: var(--sq);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   pointer-events: none;
   z-index: 9999;
@@ -458,13 +469,19 @@ html, body {
   filter: drop-shadow(0 6px 18px rgba(0,0,0,0.75));
   transition: none;
 }
-.piece-ghost img { width: 86%; height: 86%; object-fit: contain; }
+.piece-ghost img { width: auto; object-fit: contain; }
+.piece-ghost.type-K img { height: 88%; }
+.piece-ghost.type-Q img { height: 79%; }
+.piece-ghost.type-B img { height: 79%; }
+.piece-ghost.type-N img { height: 66%; }
+.piece-ghost.type-P img { height: 63%; }
+.piece-ghost.type-R img { height: 53%; }
 
 /* Piece animation overlay */
 .piece-animating {
   position: fixed;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   pointer-events: none;
   z-index: 1000;
@@ -472,7 +489,13 @@ html, body {
   width: var(--sq);
   height: var(--sq);
 }
-.piece-animating img { width: 86%; height: 86%; object-fit: contain; }
+.piece-animating img { width: auto; object-fit: contain; }
+.piece-animating.type-K img { height: 88%; }
+.piece-animating.type-Q img { height: 79%; }
+.piece-animating.type-B img { height: 79%; }
+.piece-animating.type-N img { height: 66%; }
+.piece-animating.type-P img { height: 63%; }
+.piece-animating.type-R img { height: 53%; }
 
 /* Shake for invalid move */
 .shake { animation: shake 250ms var(--ease); }

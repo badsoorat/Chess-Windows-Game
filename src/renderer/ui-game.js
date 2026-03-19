@@ -157,7 +157,7 @@
         const piece = gameState.board[r][f];
         if (piece) {
           const div = document.createElement('div');
-          div.className = 'piece-svg piece-' + piece.color;
+          div.className = `piece-svg piece-${piece.color} type-${piece.type}`;
           div.innerHTML = window.PIECE_SVGS?.[piece.color + piece.type] || SYMBOLS[piece.color + piece.type] || '';
           sq.appendChild(div);
         }
@@ -219,7 +219,7 @@
       const piece = gameState.board[dragState.fromR][dragState.fromF];
       if (!piece) return;
       const ghost = document.createElement('div');
-      ghost.className = 'piece-ghost';
+      ghost.className = `piece-ghost type-${piece.type}`;
       ghost.innerHTML = window.PIECE_SVGS?.[piece.color + piece.type] || SYMBOLS[piece.color + piece.type] || '';
       document.body.appendChild(ghost);
       dragState.ghost = ghost;
@@ -371,7 +371,7 @@
       const tr = toSq.getBoundingClientRect();
 
       const anim = document.createElement('div');
-      anim.className = 'piece-animating';
+      anim.className = `piece-animating type-${piece.type}`;
       anim.innerHTML = window.PIECE_SVGS?.[piece.color + piece.type] || SYMBOLS[piece.color + piece.type] || '';
       anim.style.left = fr.left + 'px';
       anim.style.top  = fr.top  + 'px';
