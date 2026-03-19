@@ -19,6 +19,7 @@
   "build": {
     "appId": "com.sprintfour.chess",
     "productName": "Chess",
+    "electronLanguages": ["en-US"],
     "directories": {
       "output": "dist"
     },
@@ -52,6 +53,12 @@
       "target": [
         {
           "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
           "arch": [
             "x64"
           ]
