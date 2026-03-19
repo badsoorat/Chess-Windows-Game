@@ -464,8 +464,8 @@ html, body {
 .piece-svg.type-N,
 .piece-svg.type-R { align-items: flex-end; padding-bottom: 10.5%; }
 
-.piece-svg.piece-w { filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); }
-.piece-svg.piece-b { filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8)); }
+.piece-svg.piece-w { filter: none; }
+.piece-svg.piece-b { filter: none; }
 .square:hover    .piece-svg { transform: scale(1.07); }
 .square.selected .piece-svg { transform: scale(1.10); }
 
@@ -481,7 +481,7 @@ html, body {
   z-index: 9999;
   opacity: 0.92;
   transform: scale(1.22);
-  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.75));
+  filter: none;
   transition: none;
 }
 .piece-ghost img { width: auto; object-fit: contain; }
