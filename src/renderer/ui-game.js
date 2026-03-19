@@ -29,16 +29,16 @@
   const rankLabelsEl     = document.getElementById('rank-labels');
   const fileLabelsEl     = document.getElementById('file-labels');
   const moveListEl       = document.getElementById('move-list');
-  const capturedWEl      = document.getElementById('captured-white-list');
-  const capturedBEl      = document.getElementById('captured-black-list');
+  const capIconsYouEl    = document.getElementById('cap-icons-you');
+  const capIconsOppEl    = document.getElementById('cap-icons-opponent');
+  const capLabelYouEl    = document.getElementById('cap-label-you');
+  const capLabelOppEl    = document.getElementById('cap-label-opponent');
   const timeOpponentEl   = document.getElementById('time-opponent');
   const timePlayerEl     = document.getElementById('time-player');
   const timerOpBoxEl     = document.getElementById('timer-opponent');
   const timerPlBoxEl     = document.getElementById('timer-player');
   const opponentNameEl   = document.getElementById('opponent-name');
   const playerNameEl     = document.getElementById('player-name');
-  const opponentCapEl    = document.getElementById('opponent-captured');
-  const playerCapEl      = document.getElementById('player-captured');
   const opponentDotEl    = document.getElementById('opponent-color-dot');
   const playerDotEl      = document.getElementById('player-color-dot');
 
@@ -71,6 +71,15 @@
     // Color dots
     if (playerDotEl)   playerDotEl.className   = 'color-dot ' + (cfg.playerColor === 'w' ? 'white' : 'black');
     if (opponentDotEl) opponentDotEl.className = 'color-dot ' + (oppColor === 'w' ? 'white' : 'black');
+
+    // Capture panel labels
+    if (cfg.mode === 'local') {
+      if (capLabelYouEl)  capLabelYouEl.textContent  = cfg.playerColor === 'w' ? 'White' : 'Black';
+      if (capLabelOppEl)  capLabelOppEl.textContent  = cfg.playerColor === 'w' ? 'Black' : 'White';
+    } else {
+      if (capLabelYouEl)  capLabelYouEl.textContent  = 'You';
+      if (capLabelOppEl)  capLabelOppEl.textContent  = 'Opponent';
+    }
 
     // Timers — show only if time control is set
     clearInterval(timerInterval);
@@ -120,6 +129,8 @@
   // ── Board Render ───────────────────────────────────────────
   function renderBoard() {
     boardEl.innerHTML = '';
+    const hintsOn = Settings.load().hints;
+    const isMyTurn = gameConfig && (gameConfig.mode === 'local' || gameState.turn === gameConfig.playerColor);
 
     for (let visRow = 0; visRow < 8; visRow++) {
       for (let visCol = 0; visCol < 8; visCol++) {
@@ -143,7 +154,8 @@
 
         const legal = legalMoves.find(m => m.rank===r && m.file===f);
         if (legal) {
-          sq.classList.add(gameState.board[r][f] ? 'legal-capture' : 'legal-move');
+          if (hintsOn) sq.classList.add(gameState.board[r][f] ? 'legal-capture' : 'legal-move');
+          sq.classList.add('movable'); // legal targets are also clickable
         }
 
         // King in check
@@ -157,8 +169,16 @@
         const piece = gameState.board[r][f];
         if (piece) {
           const div = document.createElement('div');
-          div.className = `piece-svg piece-${piece.color} type-${piece.type}`;
+          const isBackRank = (piece.type === 'N' || piece.type === 'R') && (r === 0 || r === 7);
+          div.className = `piece-svg piece-${piece.color} type-${piece.type}${isBackRank ? ' back-rank' : ''}`;
           div.innerHTML = window.PIECE_SVGS?.[piece.color + piece.type] || SYMBOLS[piece.color + piece.type] || '';
+
+          // Mark pieces that can be moved this turn
+          if (isMyTurn && piece.color === gameState.turn) {
+            if (ChessEngine.getLegalMoves(r, f, gameState).length > 0)
+              sq.classList.add('movable');
+          }
+
           sq.appendChild(div);
         }
 
@@ -184,20 +204,37 @@
     if (!isMyTurn) return;
 
     const piece = gameState.board[r][f];
+
+    // Clicking empty square or opponent piece
     if (!piece || piece.color !== gameState.turn) {
-      // Clicking empty or opponent piece — try to move if something is selected
       if (selected) {
         const legal = legalMoves.find(m => m.rank===r && m.file===f);
         if (legal) { executeMove(selected, legal); return; }
+        // Not a legal target — clear selection
+        selected = null; legalMoves = [];
+        renderBoard();
       }
+      return;
+    }
+
+    // Clicking the already-selected piece → deselect
+    if (selected && selected.rank === r && selected.file === f) {
       selected = null; legalMoves = [];
       renderBoard();
       return;
     }
 
-    // Select piece
+    // Clicking a different own piece — check if it has any legal moves
+    const moves = ChessEngine.getLegalMoves(r, f, gameState);
+    if (moves.length === 0) {
+      // Piece cannot move — clear any existing selection
+      if (selected) { selected = null; legalMoves = []; renderBoard(); }
+      return;
+    }
+
+    // Select the piece (always store moves for click-to-move, hints controls visual dots)
     selected = { rank: r, file: f };
-    legalMoves = Settings.load().hints ? ChessEngine.getLegalMoves(r, f, gameState) : [];
+    legalMoves = moves;
     renderBoard();
 
     // Start drag
@@ -219,7 +256,8 @@
       const piece = gameState.board[dragState.fromR][dragState.fromF];
       if (!piece) return;
       const ghost = document.createElement('div');
-      ghost.className = `piece-ghost type-${piece.type}`;
+      const isBackRankGhost = (piece.type === 'N' || piece.type === 'R') && (dragState.fromR === 0 || dragState.fromR === 7);
+      ghost.className = `piece-ghost type-${piece.type}${isBackRankGhost ? ' back-rank' : ''}`;
       ghost.innerHTML = window.PIECE_SVGS?.[piece.color + piece.type] || SYMBOLS[piece.color + piece.type] || '';
       document.body.appendChild(ghost);
       dragState.ghost = ghost;
@@ -257,24 +295,7 @@
       fromSq?.addEventListener('animationend', () => fromSq.classList.remove('shake'), { once: true });
       SoundManager.play('invalid');
     }
-    // Click logic: if not dragged, selection is already set; second click on same = deselect
-    else {
-      // Check if clicking a legal move square
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      const sqEl = el?.closest?.('.square');
-      if (sqEl && selected) {
-        const r = parseInt(sqEl.dataset.rank);
-        const f = parseInt(sqEl.dataset.file);
-        if (r === selected.rank && f === selected.file) {
-          // Deselect
-          selected = null; legalMoves = [];
-          renderBoard();
-        } else {
-          const legal = legalMoves.find(m => m.rank===r && m.file===f);
-          if (legal) { executeMove(selected, legal); dragState = null; return; }
-        }
-      }
-    }
+    // Not a drag — selection state was already handled in onPointerDown; nothing to do here.
     dragState = null;
   }
 
@@ -371,7 +392,8 @@
       const tr = toSq.getBoundingClientRect();
 
       const anim = document.createElement('div');
-      anim.className = `piece-animating type-${piece.type}`;
+      const isBackRankAnim = (piece.type === 'N' || piece.type === 'R') && (from.rank === 0 || from.rank === 7);
+      anim.className = `piece-animating type-${piece.type}${isBackRankAnim ? ' back-rank' : ''}`;
       anim.innerHTML = window.PIECE_SVGS?.[piece.color + piece.type] || SYMBOLS[piece.color + piece.type] || '';
       anim.style.left = fr.left + 'px';
       anim.style.top  = fr.top  + 'px';
@@ -539,23 +561,58 @@
       row.append(num, wm, bm);
       moveListEl.appendChild(row);
     }
-    moveListEl.scrollTop = moveListEl.scrollHeight;
+    const movesBody = moveListEl.parentElement;
+    if (movesBody) movesBody.scrollTop = movesBody.scrollHeight;
   }
 
   // ── Captured Pieces ────────────────────────────────────────
   function renderCaptured() {
+    const playerColor = gameConfig?.playerColor || 'w';
+    const oppColor    = playerColor === 'w' ? 'b' : 'w';
+    const pCaps = playerColor === 'w' ? gameState.capturedByWhite : gameState.capturedByBlack;
+    const oCaps = playerColor === 'w' ? gameState.capturedByBlack : gameState.capturedByWhite;
+    renderCapIcons(capIconsYouEl, pCaps, oppColor);
+    renderCapIcons(capIconsOppEl, oCaps, playerColor);
+  }
+
+  function renderCapIcons(container, captures, pieceColor) {
+    if (!container) return;
     const sortOrder = { Q:0, R:1, B:2, N:3, P:4 };
-    const fmt = (arr, color) => arr.slice().sort((a,b)=>sortOrder[a]-sortOrder[b])
-      .map(t => SYMBOLS[color+t] || '').join('');
+    const counts = {};
+    captures.forEach(t => { counts[t] = (counts[t] || 0) + 1; });
 
-    capturedWEl.textContent = fmt(gameState.capturedByWhite, 'b');
-    capturedBEl.textContent = fmt(gameState.capturedByBlack, 'w');
+    // Save previous counts before clearing
+    const prevCounts = {};
+    container.querySelectorAll('[data-type]').forEach(el => {
+      prevCounts[el.dataset.type] = parseInt(el.dataset.count || '0');
+    });
 
-    // Strip subtitles
-    const pCaps = gameConfig.playerColor === 'w' ? gameState.capturedByWhite : gameState.capturedByBlack;
-    const oCaps = gameConfig.playerColor === 'w' ? gameState.capturedByBlack : gameState.capturedByWhite;
-    if (playerCapEl)   playerCapEl.textContent   = fmt(pCaps, gameConfig.playerColor === 'w' ? 'b' : 'w');
-    if (opponentCapEl) opponentCapEl.textContent = fmt(oCaps, gameConfig.playerColor === 'w' ? 'w' : 'b');
+    const sorted = Object.entries(counts).sort((a, b) => sortOrder[a[0]] - sortOrder[b[0]]);
+    container.innerHTML = '';
+
+    sorted.forEach(([type, count]) => {
+      const key = pieceColor + type;
+      const isNew = count > (prevCounts[type] || 0);
+
+      const group = document.createElement('div');
+      group.className = 'cap-group' + (isNew ? ' cap-group-new' : '');
+      group.dataset.type = type;
+      group.dataset.count = count;
+
+      const icon = document.createElement('div');
+      icon.className = 'cap-icon';
+      icon.innerHTML = window.PIECE_SVGS?.[key] || SYMBOLS[key] || '';
+      group.appendChild(icon);
+
+      if (count > 1) {
+        const badge = document.createElement('span');
+        badge.className = 'cap-count';
+        badge.textContent = '×' + count;
+        group.appendChild(badge);
+      }
+
+      container.appendChild(group);
+    });
   }
 
   // ── Action Bar Buttons ─────────────────────────────────────

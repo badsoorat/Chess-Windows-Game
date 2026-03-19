@@ -128,7 +128,7 @@
   });
 
   // ── Side panel toggle ─────────────────────────────────────
-  document.getElementById('btn-toggle-panel').addEventListener('click', () => {
+  document.getElementById('btn-toggle-panel')?.addEventListener('click', () => {
     document.getElementById('side-panel').classList.toggle('collapsed');
   });
 

@@ -1,13 +1,20 @@
 {
   "name": "chess-game",
   "version": "1.0.0",
-  "description": "Chess game for Windows",
+  "description": "Chess game",
+  "author": {
+    "name": "Sprintfour",
+    "email": "dev@sprintfour.com"
+  },
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
+    "generate-icons": "node scripts/generate-icons.js",
     "build": "electron-builder --win",
     "build:portable": "electron-builder --win portable",
-    "build:installer": "electron-builder --win nsis"
+    "build:installer": "electron-builder --win nsis",
+    "build:linux": "electron-builder --linux",
+    "build:mac": "electron-builder --mac"
   },
   "build": {
     "appId": "com.sprintfour.chess",
@@ -20,17 +27,65 @@
       "assets/**/*"
     ],
     "win": {
+      "icon": "build/icon.ico",
+      "forceCodeSigning": false,
+      "signAndEditExecutable": false,
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "maintainer": "Sprintfour",
+      "vendor": "Sprintfour",
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
         }
       ],
-      "icon": "assets/icon.ico"
+      "category": "Game"
+    },
+    "mac": {
+      "category": "public.app-category.games",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Chess"
     },
     "nsis": {
       "oneClick": false,
@@ -41,7 +96,8 @@
     }
   },
   "devDependencies": {
-    "electron": "^36.0.0",
-    "electron-builder": "^26.0.0"
+    "electron": "^36.9.5",
+    "electron-builder": "^26.0.0",
+    "sharp": "^0.34.5"
   }
 }

@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,47 +15,112 @@
 
   <!-- ── Splash ─────────────────────────────────────────── -->
   <div id="screen-splash" class="screen active">
+    <div class="splash-particles">
+      <div class="sp sp1"></div><div class="sp sp2"></div>
+      <div class="sp sp3"></div><div class="sp sp4"></div>
+      <div class="sp sp5"></div><div class="sp sp6"></div>
+    </div>
     <div class="splash-content">
-      <div class="splash-icon">♛</div>
-      <div class="splash-title">CHESS</div>
+      <div class="splash-emblem">
+        <div class="splash-ring splash-ring-outer"></div>
+        <div class="splash-ring splash-ring-inner"></div>
+        <div class="splash-crown">♛</div>
+      </div>
+      <div class="splash-wordmark">CHESS</div>
+      <div class="splash-tagline">Grand Citadel</div>
     </div>
   </div>
 
   <!-- ── Home ───────────────────────────────────────────── -->
   <div id="screen-home" class="screen">
-    <div class="home-inner">
-      <div class="home-logo">
-        <span class="home-icon">♛</span>
-        <h1 class="home-title">Chess</h1>
-        <p class="home-sub">Your move.</p>
-      </div>
-      <nav class="home-nav">
-        <button class="home-btn primary" id="btn-vs-ai">
-          <span class="btn-icon">🤖</span>Play vs AI
-        </button>
-        <button class="home-btn primary" id="btn-vs-player">
-          <span class="btn-icon">👥</span>Play vs Player
-        </button>
-        <button class="home-btn secondary" id="btn-online" disabled>
-          <span class="btn-icon">🌐</span>Online <span class="badge">Soon</span>
-        </button>
-        <div class="home-nav-row">
-          <button class="home-btn-small" id="btn-stats-home">📊 Stats</button>
-          <button class="home-btn-small" id="btn-settings-home">⚙ Settings</button>
+    <div class="grain"></div>
+    <div class="home-bg">
+      <div class="home-bg-board"></div>
+      <div class="home-bg-vignette"></div>
+    </div>
+
+    <div class="home-wrap">
+      <header class="home-header">
+        <div class="home-emblem">
+          <div class="emblem-ring">
+            <div class="emblem-crown">♛</div>
+          </div>
+          <div class="emblem-rays"></div>
         </div>
+        <h1 class="home-wordmark">CHESS</h1>
+        <div class="home-ornament">
+          <span class="orn-line"></span>
+          <span class="orn-diamond">◆</span>
+          <span class="orn-line"></span>
+        </div>
+        <p class="home-sub">Grand Citadel</p>
+      </header>
+
+      <nav class="home-nav">
+        <button class="mode-card mode-primary" id="btn-vs-ai">
+          <div class="mode-glyph">♟</div>
+          <div class="mode-body">
+            <div class="mode-label">Play vs AI</div>
+            <div class="mode-desc">Challenge the engine</div>
+          </div>
+          <div class="mode-num">I</div>
+          <div class="mode-arrow">→</div>
+          <div class="mode-shine"></div>
+        </button>
+
+        <button class="mode-card" id="btn-vs-player">
+          <div class="mode-glyph">♙</div>
+          <div class="mode-body">
+            <div class="mode-label">Two Players</div>
+            <div class="mode-desc">Local multiplayer</div>
+          </div>
+          <div class="mode-num">II</div>
+          <div class="mode-arrow">→</div>
+          <div class="mode-shine"></div>
+        </button>
+
+        <button class="mode-card mode-disabled" id="btn-online" disabled>
+          <div class="mode-glyph">⊕</div>
+          <div class="mode-body">
+            <div class="mode-label">Online</div>
+            <div class="mode-desc">Coming soon</div>
+          </div>
+          <div class="mode-num">III</div>
+          <span class="soon-tag">Soon</span>
+        </button>
       </nav>
+
+      <footer class="home-footer">
+        <button class="foot-link" id="btn-stats-home">Records</button>
+        <span class="foot-sep">✦</span>
+        <button class="foot-link" id="btn-settings-home">Settings</button>
+      </footer>
     </div>
   </div>
 
   <!-- ── Game Setup ─────────────────────────────────────── -->
   <div id="screen-setup" class="screen">
-    <div class="setup-inner">
-      <button class="back-btn" id="btn-back-setup">← Back</button>
-      <h2 class="setup-title" id="setup-title">Game Setup</h2>
+    <div class="grain"></div>
+    <div class="setup-bg-accent"></div>
+    <div class="setup-wrap">
+      <button class="back-link" id="btn-back-setup">
+        <span class="back-arrow">←</span> Return
+      </button>
+
+      <div class="setup-title-block">
+        <div class="setup-title-mark">◆</div>
+        <h2 class="setup-heading" id="setup-title">Game Setup</h2>
+      </div>
+
+      <div class="setup-divider">
+        <span class="setup-div-line"></span>
+        <span class="setup-div-glyph">⚔</span>
+        <span class="setup-div-line"></span>
+      </div>
 
       <div id="setup-ai-section">
-        <div class="setup-card">
-          <div class="setup-card-label">Difficulty</div>
+        <div class="option-block">
+          <div class="option-label">Difficulty</div>
           <div class="btn-group" id="difficulty-group">
             <button class="btn-option" data-value="easy">Easy</button>
             <button class="btn-option active" data-value="medium">Medium</button>
@@ -61,10 +129,10 @@
         </div>
       </div>
 
-      <div class="setup-card">
-        <div class="setup-card-label">Time Control</div>
+      <div class="option-block">
+        <div class="option-label">Time Control</div>
         <div class="btn-group wrap" id="time-group">
-          <button class="btn-option active" data-value="0">∞ No limit</button>
+          <button class="btn-option active" data-value="0">∞ Unlimited</button>
           <button class="btn-option" data-value="180">3 min</button>
           <button class="btn-option" data-value="300">5 min</button>
           <button class="btn-option" data-value="600">10 min</button>
@@ -72,23 +140,62 @@
         </div>
       </div>
 
-      <div class="setup-card" id="setup-color-card">
-        <div class="setup-card-label">Play As</div>
+      <div class="option-block" id="setup-color-card">
+        <div class="option-label">Your Pieces</div>
         <div class="btn-group" id="color-group">
           <button class="btn-option active" data-value="w">♔ White</button>
           <button class="btn-option" data-value="b">♚ Black</button>
-          <button class="btn-option" data-value="r">🎲 Random</button>
+          <button class="btn-option" data-value="r">⚄ Random</button>
         </div>
       </div>
 
-      <button class="start-btn" id="btn-start-game">Start Game →</button>
+      <button class="launch-btn" id="btn-start-game">
+        <span class="launch-icon">⚔</span>
+        Begin Game
+        <span class="launch-arrow">→</span>
+      </button>
     </div>
   </div>
 
   <!-- ── Game ───────────────────────────────────────────── -->
   <div id="screen-game" class="screen">
+    <div class="grain grain-subtle"></div>
 
-    <!-- Board + actions (centered) -->
+    <!-- Left Panel -->
+    <div class="info-panel" id="cap-panel">
+      <div class="panel-corner panel-corner-tl"></div>
+      <div class="panel-corner panel-corner-tr"></div>
+      <div class="panel-corner panel-corner-bl"></div>
+      <div class="panel-corner panel-corner-br"></div>
+
+      <div class="player-slab player-slab-top">
+        <div class="player-slab-header">
+          <span class="color-pip" id="opponent-color-dot"></span>
+          <span class="player-slab-name" id="opponent-name">Opponent</span>
+          <div class="clock" id="timer-opponent" style="display:none">
+            <span id="time-opponent">5:00</span>
+          </div>
+        </div>
+        <div class="cap-icons" id="cap-icons-opponent"></div>
+      </div>
+
+      <div class="slab-divider">
+        <div class="slab-div-inner"></div>
+      </div>
+
+      <div class="player-slab player-slab-bottom">
+        <div class="player-slab-header">
+          <span class="color-pip" id="player-color-dot"></span>
+          <span class="player-slab-name" id="player-name">You</span>
+          <div class="clock" id="timer-player" style="display:none">
+            <span id="time-player">5:00</span>
+          </div>
+        </div>
+        <div class="cap-icons" id="cap-icons-you"></div>
+      </div>
+    </div>
+
+    <!-- Board -->
     <div class="board-wrapper">
       <div class="board-area">
         <div class="rank-labels" id="rank-labels"></div>
@@ -103,28 +210,22 @@
         <button class="action-btn" id="btn-flip" title="Flip Board">⇅</button>
         <button class="action-btn" id="btn-resign" title="Resign">⚑</button>
         <button class="action-btn" id="btn-settings-game" title="Settings">⚙</button>
-        <button class="action-btn" id="btn-toggle-panel" title="Toggle Panel">☰</button>
       </div>
     </div>
 
-    <!-- Side panel (right) -->
-    <div class="side-panel" id="side-panel">
-      <div class="side-tabs">
-        <button class="side-tab active" data-tab="moves">Moves</button>
-        <button class="side-tab" data-tab="captures">Pieces</button>
+    <!-- Right Panel -->
+    <div class="moves-panel" id="side-panel">
+      <div class="panel-corner panel-corner-tl"></div>
+      <div class="panel-corner panel-corner-tr"></div>
+      <div class="panel-corner panel-corner-bl"></div>
+      <div class="panel-corner panel-corner-br"></div>
+
+      <div class="moves-panel-header">
+        <span class="moves-panel-title">Moves</span>
+        <span class="moves-panel-glyph">♟</span>
       </div>
-      <div class="tab-content active" id="tab-moves">
+      <div class="moves-body">
         <div id="move-list"></div>
-      </div>
-      <div class="tab-content" id="tab-captures">
-        <div class="capture-section">
-          <div class="capture-label">White captured</div>
-          <div id="captured-white-list" class="capture-grid"></div>
-        </div>
-        <div class="capture-section">
-          <div class="capture-label">Black captured</div>
-          <div id="captured-black-list" class="capture-grid"></div>
-        </div>
       </div>
     </div>
 
@@ -132,88 +233,83 @@
 
 </div><!-- /app -->
 
-<!-- ── Pawn Promotion Modal ────────────────────────────── -->
+<!-- ── Promotion Modal ───────────────────────────────── -->
 <div id="modal-promotion" class="overlay hidden">
   <div id="promotion-panel">
-    <div class="promo-title">Promote pawn</div>
+    <div class="promo-title">Promote Pawn</div>
+    <div class="promo-ornament">◆</div>
     <div id="promotion-choices"></div>
   </div>
 </div>
 
-<!-- ── Game End Overlay ────────────────────────────────── -->
+<!-- ── Game End ──────────────────────────────────────── -->
 <div id="overlay-end" class="overlay hidden">
   <div class="end-panel">
+    <div class="end-panel-bg-glyph">♛</div>
     <div id="end-icon" class="end-icon">♔</div>
+    <div class="end-divider">
+      <span class="end-div-line"></span>
+      <span class="end-div-dot">◆</span>
+      <span class="end-div-line"></span>
+    </div>
     <div id="end-result" class="end-result">Checkmate</div>
     <div id="end-subtitle" class="end-subtitle">White wins!</div>
     <div class="end-actions">
-      <button class="end-btn accent" id="btn-rematch">Rematch</button>
+      <button class="end-btn accent" id="btn-rematch">⚔ Rematch</button>
       <button class="end-btn" id="btn-new-game">New Game</button>
       <button class="end-btn ghost" id="btn-exit-home">Exit</button>
     </div>
   </div>
 </div>
 
-<!-- ── Settings Modal ─────────────────────────────────── -->
+<!-- ── Settings ──────────────────────────────────────── -->
 <div id="modal-settings" class="overlay hidden">
   <div class="settings-panel">
+    <div class="panel-corner panel-corner-tl"></div>
+    <div class="panel-corner panel-corner-tr"></div>
+    <div class="panel-corner panel-corner-bl"></div>
+    <div class="panel-corner panel-corner-br"></div>
     <div class="settings-header">
-      <h2>Settings</h2>
+      <div class="settings-title-row">
+        <span class="settings-title-mark">◆</span>
+        <h2>Settings</h2>
+      </div>
       <button class="icon-btn" id="btn-close-settings">✕</button>
     </div>
     <div class="settings-body">
-
       <div class="settings-section">
         <div class="settings-section-title">Gameplay</div>
         <label class="toggle-row">
           <span>Show legal move hints</span>
-          <label class="toggle-switch">
-            <input type="checkbox" id="setting-hints" checked />
-            <span class="toggle-track"></span>
-          </label>
+          <label class="toggle-switch"><input type="checkbox" id="setting-hints" checked /><span class="toggle-track"></span></label>
         </label>
         <label class="toggle-row">
           <span>Auto-queen promotion</span>
-          <label class="toggle-switch">
-            <input type="checkbox" id="setting-autoqueen" />
-            <span class="toggle-track"></span>
-          </label>
+          <label class="toggle-switch"><input type="checkbox" id="setting-autoqueen" /><span class="toggle-track"></span></label>
         </label>
       </div>
-
       <div class="settings-section">
         <div class="settings-section-title">Sound</div>
         <label class="toggle-row">
           <span>Sound effects</span>
-          <label class="toggle-switch">
-            <input type="checkbox" id="setting-sound" checked />
-            <span class="toggle-track"></span>
-          </label>
+          <label class="toggle-switch"><input type="checkbox" id="setting-sound" checked /><span class="toggle-track"></span></label>
         </label>
         <label class="range-row">
           <span>Volume</span>
           <input type="range" id="setting-volume" min="0" max="100" value="70" />
         </label>
       </div>
-
       <div class="settings-section">
         <div class="settings-section-title">Visual</div>
         <label class="toggle-row">
           <span>Piece animations</span>
-          <label class="toggle-switch">
-            <input type="checkbox" id="setting-animations" checked />
-            <span class="toggle-track"></span>
-          </label>
+          <label class="toggle-switch"><input type="checkbox" id="setting-animations" checked /><span class="toggle-track"></span></label>
         </label>
         <label class="toggle-row">
           <span>Board coordinates</span>
-          <label class="toggle-switch">
-            <input type="checkbox" id="setting-coords" checked />
-            <span class="toggle-track"></span>
-          </label>
+          <label class="toggle-switch"><input type="checkbox" id="setting-coords" checked /><span class="toggle-track"></span></label>
         </label>
       </div>
-
     </div>
   </div>
 </div>
