@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm start:*)",
+      "Bash(CSC_IDENTITY_AUTO_DISCOVERY=false npm run build)",
+      "Bash(rm:*)",
+      "Bash(CSC_IDENTITY_AUTO_DISCOVERY=false npm run build:linux)",
+      "Bash(where fpm:*)",
+      "Bash(gem environment:*)",
+      "Bash(ls /c/Ruby*/bin/fpm*)",
+      "Bash(ls /c/Ruby*/bin/gem*)",
+      "Bash(export PATH=\"/c/Ruby40-x64/bin:$PATH\")",
+      "Bash(cmd /c \"set PATH=C:\\\\\\\\Ruby40-x64\\\\\\\\bin;%PATH% && set CSC_IDENTITY_AUTO_DISCOVERY=false && cd /d D:\\\\\\\\Sprintfour\\\\\\\\Sprintfour\\\\\\\\Git\\\\\\\\chess && npm run build:linux\" 2>&1)",
+      "Bash(powershell -ExecutionPolicy Bypass -File \"D:\\\\Sprintfour\\\\Sprintfour\\\\Git\\\\chess\\\\build-linux.ps1\" 2>&1)",
+      "Bash(where.exe ruby:*)",
+      "Read(//c/Ruby40-x64/bin/**)",
+      "Read(//c/Ruby40-x64//**)",
+      "Read(//c//**)",
+      "Bash(where.exe tar:*)",
+      "Bash(where.exe ar:*)",
+      "Bash(ls /c/Ruby40-x64/msys64/usr/bin/ar*)",
+      "Bash(ls /c/Ruby40-x64/msys64/usr/bin/tar*)",
+      "Bash(ls /c/Ruby40-x64/msys64/mingw64/bin/ar*)",
+      "Bash(xargs grep:*)",
+      "Bash(grep:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"\n\\\\$file = 'C:\\\\Ruby40-x64\\\\lib\\\\ruby\\\\gems\\\\4.0.0\\\\gems\\\\fpm-1.17.0\\\\lib\\\\fpm\\\\util.rb'\n\\\\$content = Get-Content \\\\$file -Raw\n\\\\$patched = \\\\$content -replace 'ENV\\\\[\\\\\"PATH\\\\\"\\\\]\\\\.split\\\\\\(\\\\\":\\\\\"\\\\\\)', 'ENV[\\\\\"PATH\\\\\"].split\\(File::PATH_SEPARATOR\\)'\nSet-Content \\\\$file \\\\$patched -NoNewline\nWrite-Host 'Patched. Verifying:'\nSelect-String -Path \\\\$file -Pattern 'PATH_SEPARATOR'\n\" 2>&1)",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"C:\\\\Ruby40-x64\\\\bin\\\\ruby.exe -e \\\\\"puts File::PATH_SEPARATOR; puts ENV['PATH'].split\\(File::PATH_SEPARATOR\\).first\\(3\\).inspect\\\\\"\" 2>&1)",
+      "Bash(/c/Ruby40-x64/msys64/usr/bin/tar.exe --version)",
+      "Bash(ls /c/Ruby40-x64/msys64/ucrt64/bin/tar*)",
+      "Bash(ls /c/Ruby40-x64/msys64/mingw64/bin/tar*)",
+      "Bash(wsl --status)",
+      "Bash(wsl --list)",
+      "Bash(PATH=\"/c/Ruby40-x64/bin:$PATH\" npm run build:linux)"
+    ]
+  }
+}

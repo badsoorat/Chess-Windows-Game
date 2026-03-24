@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unset ELECTRON_RUN_AS_NODE)",
+      "WebSearch",
+      "Bash(./node_modules/.bin/electron --version)",
+      "Bash(dir /s /b \"d:\\\\Sprintfour\\\\Sprintfour\\\\Git\\\\chess\\\\assets\")",
+      "Bash(cmd /c \"dir /s /b d:\\\\Sprintfour\\\\Sprintfour\\\\Git\\\\chess\\\\assets\")",
+      "Bash(cmd /c \"dir /s /b \"\"d:\\\\Sprintfour\\\\Sprintfour\\\\Git\\\\chess\\\\assets\"\"\")",
+      "Bash(cmd /c \"dir \"\"d:\\\\Sprintfour\\\\Sprintfour\\\\Git\\\\chess\\\\assets\\\\pieces\"\" /b\")",
+      "Bash(cmd /c \"dir \"\"d:\\\\Sprintfour\\\\Sprintfour\\\\Git\\\\chess\"\"\")",
+      "Bash(powershell -Command \"Get-ChildItem ''d:\\\\Sprintfour\\\\Sprintfour\\\\Git\\\\chess'' -Recurse | Select-Object FullName | Format-Table -AutoSize\")",
+      "Bash(powershell -Command \"Get-ChildItem ''d:\\\\Sprintfour\\\\Sprintfour\\\\Git\\\\chess\\\\assets'' -Recurse | Select-Object FullName\")",
+      "Bash(powershell -Command \"Get-ChildItem ''d:\\\\Sprintfour\\\\Sprintfour\\\\Git\\\\chess\\\\build'' | Select-Object Name\")",
+      "Bash(node scripts/generate-icons.js)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
